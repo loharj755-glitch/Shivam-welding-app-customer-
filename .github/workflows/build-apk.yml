@@ -71,11 +71,17 @@ jobs:
         shell: bash
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
         run: |
           if [ ! -f app/google-services.json ] && [ -n "$GOOGLE_SERVICES_JSON" ]; then
             echo "Restoring app/google-services.json from GitHub Secret GOOGLE_SERVICES_JSON"
             mkdir -p app
             printf '%s\n' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          fi
+
+          if [ ! -f debug.keystore.base64 ] && [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            echo "Restoring debug.keystore.base64 from GitHub Secret DEBUG_KEYSTORE_BASE64"
+            printf '%s\n' "$DEBUG_KEYSTORE_BASE64" > debug.keystore.base64
           fi
 
           echo "=== Repository file check ==="
@@ -112,6 +118,8 @@ jobs:
             fi
           fi
           if [ ! -f debug.keystore ] || [ ! -s debug.keystore ]; then
+            echo "::warning::debug.keystore.base64 is missing; using fallback keystore. Google Sign-In on phone will fail unless you add debug.keystore.base64 or Secret DEBUG_KEYSTORE_BASE64!"
+            echo "> **Warning:** \`debug.keystore.base64\` missing — APK will build, but add \`DEBUG_KEYSTORE_BASE64\` Secret so Google Sign-In works on phone." >> "$GITHUB_STEP_SUMMARY"
             echo "Generating fallback debug.keystore"
             keytool -genkeypair -v -keystore debug.keystore \
               -storepass android -alias androiddebugkey -keypass android \
