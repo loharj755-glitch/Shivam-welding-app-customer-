@@ -1,0 +1,6 @@
+{
+  "name": "Shivam Welding",
+  "description": "Dedicated Customer-only app for Shivam Welding Works (Laxmi Lal ji Lohar, 9982311911). Browse live welding designs with real photos, view live Iron & SS rate cards, calculate estimates, submit custom measurements, and track orders in real time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

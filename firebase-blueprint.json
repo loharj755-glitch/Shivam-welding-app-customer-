@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer or owner profile info.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["HI", "EN"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "DesignItem": {
+      "title": "DesignItem",
+      "description": "Welding fabrication design catalog item managed by Shivam Owner and synced live to Shivam Customer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "title": { "type": "string" },
+        "titleHi": { "type": "string" },
+        "category": { "type": "string", "enum": ["SHUTTER", "GATE", "WINDOW", "GRILL", "RAILING", "SS_RAILING", "SS_GRILL", "SHED", "DOOR", "CUSTOM"] },
+        "description": { "type": "string" },
+        "material": { "type": "string" },
+        "gauge": { "type": "string" },
+        "ratePerSqFt": { "type": "number" },
+        "rateUnit": { "type": "string", "enum": ["SQFT", "RFT", "KG", "PCS"] },
+        "materialGroup": { "type": "string", "enum": ["IRON", "STEEL"] },
+        "imageKey": { "type": "string" },
+        "photoBase64": { "type": "string" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "HIDDEN"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "titleHi", "category", "description", "material", "gauge", "ratePerSqFt", "imageKey", "status", "createdAt", "updatedAt"]
+    },
+    "ShopRateItem": {
+      "title": "ShopRateItem",
+      "description": "Live material and fabrication rate card item managed by Shivam Owner and readable by Shivam Customer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameHi": { "type": "string" },
+        "category": { "type": "string", "enum": ["SHUTTER", "GATE", "WINDOW", "GRILL", "RAILING", "SS_RAILING", "SS_GRILL", "SHED", "DOOR", "CUSTOM"] },
+        "materialGroup": { "type": "string", "enum": ["IRON", "STEEL"] },
+        "spec": { "type": "string" },
+        "unit": { "type": "string", "enum": ["SQFT", "RFT", "KG", "PCS"] },
+        "rate": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "nameEn", "nameHi", "category", "materialGroup", "spec", "unit", "rate", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "WeldingOrder": {
+      "title": "WeldingOrder",
+      "description": "Custom welding order with measurements, material specs, quote, worker assignment, cost, and live status.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "address": { "type": "string" },
+        "category": { "type": "string", "enum": ["SHUTTER", "GATE", "WINDOW", "GRILL", "RAILING", "SS_RAILING", "SS_GRILL", "SHED", "DOOR", "CUSTOM"] },
+        "designId": { "type": "string" },
+        "designTitle": { "type": "string" },
+        "imageKey": { "type": "string" },
+        "widthFt": { "type": "number" },
+        "widthIn": { "type": "number" },
+        "heightFt": { "type": "number" },
+        "heightIn": { "type": "number" },
+        "quantity": { "type": "number" },
+        "areaSqFt": { "type": "number" },
+        "material": { "type": "string" },
+        "gauge": { "type": "string" },
+        "customerNotes": { "type": "string" },
+        "ownerNote": { "type": "string" },
+        "quotedPrice": { "type": "number" },
+        "advancePaid": { "type": "number" },
+        "estimatedDays": { "type": "number" },
+        "materialCost": { "type": "number" },
+        "laborCost": { "type": "number" },
+        "deliveryDate": { "type": "string" },
+        "assignedWorkerId": { "type": "string" },
+        "assignedWorkerName": { "type": "string" },
+        "rateUnit": { "type": "string", "enum": ["SQFT", "RFT", "KG", "PCS"] },
+        "status": { "type": "string", "enum": ["PENDING", "QUOTED", "IN_PROGRESS", "READY", "COMPLETED", "CANCELLED"] },
+        "hasReferencePhoto": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerId", "customerName", "customerPhone", "address", "category", "designTitle", "imageKey", "widthFt", "widthIn", "heightFt", "heightIn", "quantity", "areaSqFt", "material", "gauge", "customerNotes", "ownerNote", "quotedPrice", "advancePaid", "estimatedDays", "status", "hasReferencePhoto", "createdAt", "updatedAt"]
+    },
+    "LedgerEntry": {
+      "title": "LedgerEntry",
+      "description": "Owner-only Khata-bahi entry for customer receivables, supplier payables, and shop expenses.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "partyPhone": { "type": "string" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER", "EXPENSE"] },
+        "entryType": { "type": "string", "enum": ["RECEIVE_DUE", "RECEIVED", "PAY_DUE", "PAID"] },
+        "amount": { "type": "number" },
+        "note": { "type": "string" },
+        "linkedOrderId": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "partyName", "partyPhone", "partyType", "entryType", "amount", "note", "linkedOrderId", "dateIso", "createdAt", "updatedAt"]
+    },
+    "StockItem": {
+      "title": "StockItem",
+      "description": "Owner-only raw material and consumables inventory item with low-stock alert threshold.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameHi": { "type": "string" },
+        "category": { "type": "string", "enum": ["IRON", "STEEL", "SHUTTER_PARTS", "CONSUMABLE", "PAINT"] },
+        "unit": { "type": "string", "enum": ["KG", "PCS", "FT", "BOX", "LTR", "BUNDLE"] },
+        "quantity": { "type": "number" },
+        "minQuantity": { "type": "number" },
+        "lastRate": { "type": "number" },
+        "supplierNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "nameEn", "nameHi", "category", "unit", "quantity", "minQuantity", "lastRate", "supplierNote", "createdAt", "updatedAt"]
+    },
+    "WorkerProfile": {
+      "title": "WorkerProfile",
+      "description": "Workshop worker profile managed by owner and readable by the linked verified worker account.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["WELDER", "FITTER", "HELPER", "MASTER"] },
+        "dailyWage": { "type": "number" },
+        "email": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "phone", "role", "dailyWage", "active", "createdAt", "updatedAt"]
+    },
+    "WorkerEntry": {
+      "title": "WorkerEntry",
+      "description": "Owner-only worker attendance, advance (kharchi), and salary payment log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "workerId": { "type": "string" },
+        "workerName": { "type": "string" },
+        "monthKey": { "type": "string" },
+        "dateIso": { "type": "string" },
+        "entryType": { "type": "string", "enum": ["PRESENT", "HALF_DAY", "ABSENT", "ADVANCE", "PAYMENT"] },
+        "amount": { "type": "number" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "workerId", "workerName", "monthKey", "dateIso", "entryType", "amount", "note", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only admin authorization marker document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "note": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profile settings isolated per user ID." },
+    "/designs/{designId}": { "schema": { "$ref": "#/entities/DesignItem" }, "description": "Shared design catalog managed by owner, published readable by customers." },
+    "/rates/{rateId}": { "schema": { "$ref": "#/entities/ShopRateItem" }, "description": "Shared live rate card managed by owner, readable by signed-in users." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/WeldingOrder" }, "description": "Customer welding orders accessible to owning customer and shop owner." },
+    "/ledger_entries/{entryId}": { "schema": { "$ref": "#/entities/LedgerEntry" }, "description": "Owner-only Khata-bahi financial ledger." },
+    "/stock_items/{itemId}": { "schema": { "$ref": "#/entities/StockItem" }, "description": "Owner-only workshop raw material and hardware inventory." },
+    "/workers/{workerId}": { "schema": { "$ref": "#/entities/WorkerProfile" }, "description": "Workshop worker profiles managed by owner; worker reads own record by verified email." },
+    "/worker_entries/{entryId}": { "schema": { "$ref": "#/entities/WorkerEntry" }, "description": "Owner-only worker attendance, kharchi advances, and salary payments." },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Read-only admin lookup collection." }
+  }
+}
